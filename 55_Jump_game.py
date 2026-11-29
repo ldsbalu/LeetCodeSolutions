@@ -24,11 +24,6 @@ class Solution(object):
 
 
 
-
-
-
-
-
 if __name__ == "__main__":
 
     nums = [2,3,0,1,4]
