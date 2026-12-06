@@ -1,5 +1,19 @@
 class Solution(object):
     def twoSum(self, numbers, target):
+
+        my_dict = {}
+
+        for i in range(0, len(numbers)):
+            complement = target - numbers[i]
+            if complement in my_dict:
+                return [i, my_dict[complement]]
+            my_dict.update({numbers[i]: i})
+
+
+
+
+
+    def twoSum2(self, numbers, target):
         """
         :type numbers: List[int]
         :type target: int
@@ -16,7 +30,9 @@ class Solution(object):
             else:
                 return [left_pointer+1, right_pointer+1]
 
-
+#
+#
+#
 if __name__ == "__main__":
     numbers =[2,3,4]
     target = 6
@@ -25,3 +41,8 @@ if __name__ == "__main__":
     k = solution.twoSum(numbers, target)
 
     print(k)
+
+
+
+
+

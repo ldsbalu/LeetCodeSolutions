@@ -1,7 +1,26 @@
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Two_Sum_167 {
     public int[] twoSum(int[] numbers, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < numbers.length; i++) {
+            int complement = target - numbers[i];
+
+            if (map.containsKey(complement)) {
+                return new int[] { i, map.get(complement) };
+            }
+
+            map.put(numbers[i], i);
+        }
+
+        return new int[] {};
+    }
+
+
+    public int[] twoSum2(int[] numbers, int target) {
 
         int left = 0;
         int right = numbers.length - 1;
@@ -20,6 +39,8 @@ public class Two_Sum_167 {
 
         return new int[] { -1, -1 };
     }
+
+
 
 
     public static void main(String[] args) {
