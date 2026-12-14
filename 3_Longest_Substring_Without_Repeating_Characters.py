@@ -8,9 +8,10 @@ class Solution(object):
         best_length = 0
         substring_dict={}
         for right in range(0, len(s)):
-            if s[right]  in substring_dict: #s = 'abcdabcbb'
-                left = max(left, substring_dict[s[right]] + 1 )
-            substring_dict[s[right]] = right
+            current_s_value = s[right]
+            if current_s_value in substring_dict: #s = 'pwwkewxpw'
+                left = max(left, substring_dict[current_s_value] + 1 )
+            substring_dict[current_s_value] = right
             best_length = max(best_length, right - left + 1)
         return best_length
 
@@ -21,7 +22,7 @@ class Solution(object):
 
 
 if __name__ == "__main__":
-    s = 'abcdabcbb'
+    s = 'pwwkewxpw'
 
     solution = Solution()
     k = solution.lengthOfLongestSubstring(s)

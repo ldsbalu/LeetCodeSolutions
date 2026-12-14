@@ -19,7 +19,7 @@ class Solution:
            #  else:
            #      window[incoming_char] += 1
 
-            window_counts[incoming_char] = window_counts.get(incoming_char, 0) + 1
+
 
             if (incoming_char in required_counts
                     and window_counts[incoming_char] <= required_counts[incoming_char]):
